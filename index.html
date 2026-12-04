@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sales Desk" />
+  <title>Sales Desk • Tier-1 (100–200 €)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090d16'/%3E%3Cpath d='M18 42L28 28L36 35L47 20' stroke='%2310b981' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='47' cy='20' r='4' fill='%2310b981'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-elev: #111827;
+      --bg-card: #131c2e;
+      --bg-soft: #1b263b;
+      --border: #24324a;
+      --text: #f3f6fc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --font-scale: 1;
+      --radius: 16px;
+      --nav-h: 66px;
+      --header-h: 58px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+    }
+
+    /* TOP APP BAR */
+    .topbar {
+      flex-shrink: 0;
+      padding-top: var(--safe-top);
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .goal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #6ee7b7;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .goal-pill:active {
+      transform: scale(0.95);
+    }
+
+    .goal-pill.done {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: #c7d2fe;
+    }
+
+    /* SEARCH DRAWER */
+    .search-wrap {
+      display: none;
+      padding: 0 14px 12px 14px;
+    }
+
+    .search-wrap.open {
+      display: block;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 10px 38px 10px 14px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--indigo);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 18px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.show {
+      display: block;
+    }
+
+    /* MAIN SCROLL CONTAINER */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 28px 14px;
+      scroll-behavior: smooth;
+    }
+
+    /* HORIZONTAL CHIPS */
+    .chips-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .chips-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+
+    .chip.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    .chip.fav-chip.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #1f1400;
+    }
+
+    /* SEGMENTED SUB-TABS */
+    .subtabs {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+
+    .subtab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .subtab.active {
+      background: var(--bg-soft);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .card.pinned {
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    .badge.green { background: var(--accent-soft); color: #6ee7b7; }
+    .badge.indigo { background: var(--indigo-soft); color: #a5b4fc; }
+    .badge.amber { background: var(--amber-soft); color: #fcd34d; }
+    .badge.rose { background: var(--rose-soft); color: #fda4af; }
+
+    .card-title {
+      margin: 0;
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .star-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .star-btn.active {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--amber-soft);
+    }
+
+    /* VARIANT SWITCHER INSIDE CARD */
+    .var-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .var-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.25;
+      transition: all 0.14s ease;
+    }
+
+    .var-btn .var-num {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.75;
+      margin-bottom: 2px;
+    }
+
+    .var-btn.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: #e0e7ff;
+    }
+
+    .tactic-box {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--amber);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .tactic-box strong {
+      color: #fde68a;
+    }
+
+    .script-box {
+      background: #0c1322;
+      border: 1px solid #1f2e47;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.55;
+      color: #f8fafc;
+      white-space: pre-line;
+    }
+
+    .script-box .hl-close {
+      display: block;
+      margin-top: 10px;
+      padding: 9px 11px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: #d1fae5;
+      font-weight: 500;
+    }
+
+    .script-box .step-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #a5b4fc;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 5px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hint-mini {
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+
+    /* THEORY / FLOW BLOCKS */
+    .flow-step {
+      display: flex;
+      gap: 11px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .flow-step:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #c7d2fe;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-body {
+      flex: 1;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .step-body strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 3px;
+      font-size: calc(14.5px * var(--font-scale));
+    }
+
+    .tens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .ten-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .ten-score {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .ten-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .ten-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* NOTES & TRACKER */
+    .tracker-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: var(--bg-elev);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .tracker-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052e16;
+    }
+
+    .btn.indigo {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    .btn.danger {
+      background: var(--rose-soft);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background: #0c1322;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .textarea {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--indigo);
+    }
+
+    .ftd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      background: #0c1322;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .del-mini {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    /* BOTTOM TAB BAR */
+    .bottom-nav {
+      flex-shrink: 0;
+      background: rgba(11, 16, 28, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 30;
+    }
+
+    .bottom-nav-inner {
+      height: var(--nav-h);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px;
+      gap: 4px;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+    }
+
+    .nav-item.active {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
+      transform: translateX(-50%) translateY(16px);
+      background: #1e293b;
+      border: 1px solid var(--accent-border);
+      color: #f8fafc;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .pwa-box {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .pwa-box li {
+      margin-bottom: 6px;
+    }
+
+    .pwa-box strong {
+      color: var(--text);
+    }
+
+    @media (min-width: 680px) {
+      .app {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+      .main {
+        padding: 16px 22px 32px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-title">
+            <span class="brand-dot"></span>
+            <span>Sales Desk</span>
+          </div>
+          <div class="brand-sub">Tier-1 Europe • ДЕП 100–200 € • Без слива</div>
+        </div>
+        <div class="top-actions">
+          <button class="goal-pill" id="goalPill" title="План на месяц (+1000 $)">
+            <span>🎯</span>
+            <span id="goalCountText">0 / 5</span>
+          </button>
+          <button class="icon-btn" id="fontBtn" title="Размер шрифта">A+</button>
+          <button class="icon-btn" id="searchToggleBtn" title="Поиск (клавиша /)">🔍</button>
+        </div>
+      </div>
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="Быстрый поиск: лохотрон, подумать, налоги, 100..." autocomplete="off" />
+          <button class="search-clear" id="searchClear" aria-label="Очистить">×</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="mainScroll"></main>
+
+    <!-- BOTTOM APP NAVIGATION -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="nav-item active" data-tab="objections">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Возражения</span>
+        </button>
+        <button class="nav-item" data-tab="openers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Заходы</span>
+        </button>
+        <button class="nav-item" data-tab="belfort">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span>Белфорт</span>
+        </button>
+        <button class="nav-item" data-tab="notes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <span>Заметки</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast">Скопировано</div>
+
+  <script>
+    // =========================================================
+    // ПОЛНАЯ БАЗА СКРИПТОВ (ВСЕ ОБСУЖДЁННЫЕ + ДОП. ВАРИАНТЫ)
+    // Правки учтены: строго закрытие на ДЕП 100-200 €, без ТГ/WA,
+    // без показа сделок/демо, без "кнопок слива" в вопросах.
+    // =========================================================
+
+    const OBJECTIONS = [
+      {
+        id: 'scam',
+        chip: 'Лохотрон',
+        title: '«Это лохотрон / развод / не верю в биржу»',
+        badges: [{ text: 'Tier-1', cls: 'green' }, { text: 'Петля №2', cls: 'indigo' }],
+        variants: [
+          {
+            label: 'Чек 100–200 €',
+            tactic: 'Малый чек как главное доказательство: мошенники давят на тысячи и кредиты, а не на цену одного ужина.',
+            body: '«Подумайте логически: какой смысл кому-то возиться с вами ради 100 евро? Мошенники всегда давят на крупные суммы и кредиты с порога. Здесь минималка 100–200 € сделана ровно для одного — чтобы вы не верили мне на слово, а сами проверили всю механику от пополнения до вывода суммой, которая стоит как один ужин. По-другому доверие в финансах всё равно не появится.»',
+            close: '«Заходим на тестовый минимум 100 € сейчас, чтобы вы проверили всё от пополнения до вывода на практике — с Visa или Mastercard удобнее?»'
+          },
+          {
+            label: 'Здравый смысл',
+            tactic: 'Не защищайся — встань на сторону его скепсиса и подчеркни, что контроль счёта всегда у него.',
+            body: '«И правильно делаете, что осторожничаете — на рынке сейчас полно контор, которые обещают золотые горы за неделю. Именно поэтому мы не обещаем никаких "гарантированных иксов" и не берём деньги в слепое управление. Счёт и контроль всегда на вашей стороне, а наша задача — подключить аналитика и системный подход, чтобы вы не торговали наугад.»',
+            close: '«Подскажите честно: такая осторожность у вас из-за собственного прошлого опыта или просто наслушались историй в интернете?»'
+          },
+          {
+            label: 'Химия Белфорта',
+            tactic: 'Просела 3-я десятка (компания) → не сыпь лицензиями, сначала «продай» лично себя, затем переведи в тест депом.',
+            body: '«Слышу вас, и на вашем месте реагировал бы точно так же. Давайте вынесем громкие названия за скобки: вы сейчас говорите не с абстрактной конторой, а конкретно со мной — с Алексеем. Я оформляю запуск на минимальные 100–200 € и передаю вас аналитику, который зарабатывает с вашей долгой работы, а не с разовой сотни. Проверите пополнение, сопровождение и вывод на карту — и только потом решите, работать дальше или нет.»',
+            close: '«Давайте не гадать: активируем кабинет на минимальные 100 или 150 €, чтобы вы убедились в деле?»'
+          }
+        ]
+      },
+      {
+        id: 'think',
+        chip: 'Подумать',
+        title: '«Мне нужно подумать / посоветоваться с женой (мужем)»',
+        badges: [{ text: 'Петля №1', cls: 'indigo' }, { text: 'На ДЕП', cls: 'green' }],
+        variants: [
+          {
+            label: 'Петля на ДЕП',
+            tactic: 'Откатись к идее (получи «да»), покажи бессмысленность «думать на диване» без активного счёта и закрой на минимум.',
+            body: '«Логично, с деньгами никто сгоряча не решает. Но по самой сути: работать с рынком не наугад, а с профильным аналитиком — идея вам понятна, верно? [Ждёшь "да"]. Смотрите, в чём подвох: можно думать три дня, но от мыслей на диване ни цифр, ни понимания не прибавится. Сопровождение подключается только на активный счёт — на демо-фантиках специалисты время не тратят. Единственный способ не гадать — зайти на минимальный рабочий порог, который вообще не ударит по бюджету.»',
+            close: '«Поэтому давайте без лишней теории: стартуем с базового порога 100 € или сразу с 200 €, чтобы сегодня попасть в график к аналитику?»'
+          },
+          {
+            label: 'Семья / суть',
+            tactic: 'Локализуй скрытое сомнение и сбей масштаб решения до реальной цены (100–150 € для Европы).',
+            body: '«Решение финансовое, конечно, нужно принимать с холодной головой. Просто из опыта знаю: когда человек уходит "подумать", обычно крутится один конкретный вопрос. Что именно сейчас тормозит — механика вывода средств или сумма старта в 100–200 €? [...] Если будете обсуждать с супругой, она точно спросит, чем вы рискуете: 100–150 евро для Европы — это один поход в магазин, а не семейный бюджет.»',
+            close: '«Давайте сейчас активируем тестовый минимум, чтобы к вечеру у вас уже был открытый кабинет и конкретика от аналитика. Почту рабочую или личную привязываем?»'
+          },
+          {
+            label: 'Остыть в рутине',
+            tactic: 'Честно подсвети психологию откладывания — это не покупка машины и не кредит, здесь нет цены ошибки.',
+            body: '«Скажу прямо по опыту: когда человек откладывает тестовый вход на 100–150 евро на "подумать", через два дня он ничего нового о рынке не узнает — просто закрутится в делах и закроет для себя эту тему. Это не покупка машины и не кредит, здесь не над чем ломать голову неделю. Заходите на минималку, получаете первый результат с аналитиком, и вот тогда уже серьёзно думаете, масштабироваться или нет.»',
+            close: '«Оформляем тестовый запуск сейчас — какую сумму комфортнее провести на старт: 100 или 150 евро?»'
+          }
+        ]
+      },
+      {
+        id: 'send_info',
+        chip: 'В ТГ / Почту',
+        title: '«Скиньте всю информацию в WhatsApp / Telegram / на почту»',
+        badges: [{ text: 'Без ТГ/WA', cls: 'rose' }, { text: 'Снос', cls: 'amber' }],
+        variants: [
+          {
+            label: 'Жёсткий снос',
+            tactic: 'Сразу обрубай мессенджеры: презентацию рисует кто угодно, доверие даёт только тест минималкой и вывод.',
+            body: '«Сразу скажу честно — слать простыни текста в WhatsApp или Telegram я не буду, это трата и вашего, и моего времени. Красивые презентации и отзывы сейчас любая контора рисует за пять минут. Вы же взрослый человек: разве картинка в мессенджере реально добавит вам доверия? [Ждёшь "нет"]. Вот именно. В финансах доверие появляется ровно в один момент: вы завели тестовые 100–200 €, получили сопровождение, увидели реальный расчёт и вывели деньги обратно на карту.»',
+            close: '«Не предлагаю верить на слово — проверяем всю механику минималкой. Оформляем кабинет прямо сейчас, диктуйте актуальную почту для регистрации.»'
+          },
+          {
+            label: 'Вскрыть на линии',
+            tactic: 'PDF-файлы никто не читает. Верни диалог в голос и вытащи единственный вопрос, который его реально волнует.',
+            body: '«Если бы я хотел просто отписаться от вас, я бы кинул шаблонный файл и забыл. Но на практике эти тексты никто не читает — они просто тонут в чатах, а вопросы остаются. Мы уже на линии, я отвечу на любой ваш вопрос за минуту прямо сейчас, без лишней воды.»',
+            close: '«Что именно вы хотели увидеть в этом тексте — условия вывода средств, формат работы аналитика или минимальный порог входа?»'
+          }
+        ]
+      },
+      {
+        id: 'no_money',
+        chip: 'Нет денег',
+        title: '«Нет денег / сейчас нет свободных средств»',
+        badges: [{ text: 'Tier-1', cls: 'green' }],
+        variants: [
+          {
+            label: 'Чек = магазин',
+            tactic: 'В Tier-1 Европе 100–150 € — это почти всегда нехватка доверия, а не денег. Назови вещь своим именем.',
+            body: '«Давайте начистоту: для Европы 100–150 евро — это сумма одного похода в супермаркет, она никак не меняет уровень жизни. Я же не предлагаю вам заходить на пару тысяч или тем более брать кредиты. Вопрос сейчас не в сумме, а в том, что пока нет понимания, как всё устроено. Именно поэтому порог такой низкий — заходите на минималку, проверяете процесс с аналитиком вживую без ущерба для бюджета.»',
+            close: '«Какую сумму из этой вилки вам сейчас психологически спокойно выделить на тест — 100 или 150 евро?»'
+          },
+          {
+            label: 'Ноль vs Страх',
+            tactic: 'Жёстко отдели реальный ноль на карте от страха вложить деньги. Если реально ждёт зарплату — фиксируй дату.',
+            body: '«С последних или кредитных денег заходить категорически нельзя — тут я вас полностью поддержу. Но давайте по-честному: на карте сейчас физически ноль и 100 евро нет до зарплаты, или деньги есть, просто не хочется рисковать ими вслепую? Если вопрос в осторожности — минималка 100 € и создана как страховка, чтобы не трогать серьёзный капитал.»',
+            close: '«Если 100 € есть — проверяем на них сейчас, а если реально ждёте поступление — какого числа заходит зарплата, чтобы я закрепил окно на эту дату?»'
+          }
+        ]
+      },
+      {
+        id: 'no_time',
+        chip: 'Нет времени',
+        title: '«У меня нет времени / я в этом вообще не разбираюсь»',
+        badges: [{ text: 'Сопровождение', cls: 'indigo' }],
+        variants: [
+          {
+            label: 'Автомеханик',
+            tactic: 'Это не возражение, а прямая причина купить именно сопровождение, а не учиться годами самому.',
+            body: '«Так в этом и весь смысл сопровождения. Если бы вы сами были профессиональным аналитиком со свободным графиком, мы бы вам были не нужны. Вам не требуется изучать графики с нуля — вы получаете готовый разбор ситуации, конкретные точки входа и ограничения по рискам, и тратите на это 15–20 минут в день. Вы же не становитесь автомехаником, чтобы ездить на машине.»',
+            close: '«Вам в целом удобнее выходить на связь со специалистом в первой половине дня или вечером после работы?»'
+          },
+          {
+            label: 'Плюс новичка',
+            tactic: 'Сними страх «я не справлюсь»: с нуля даже проще, нет вредных привычек, интерфейс осваивается на 100–200 €.',
+            body: '«Отлично, с нуля даже проще: у новичков нет вредных привычек и лишних эмоций. Вам не нужно становиться трейдером — ваша задача просто действовать по чётким шагам, которые даёт аналитик. Именно на минимальном старте в 100–200 € вы спокойно освоите интерфейс за пару дней под его руководством, вообще не напрягаясь.»',
+            close: '«В какое время дня у вас обычно есть 15 свободных минут, чтобы я сразу передал это в график аналитику при активации счёта?»'
+          }
+        ]
+      },
+      {
+        id: 'lost_before',
+        chip: 'Терял раньше',
+        title: '«Я уже пробовал(а) раньше и потерял(а) деньги»',
+        badges: [{ text: 'Горячий лид', cls: 'amber' }],
+        variants: [
+          {
+            label: 'Эмоции vs План',
+            tactic: 'Самый горячий клиент — он уже готов тратить на рынок. Вытащи причину прошлого слива и отстройся через контроль рисков.',
+            body: '«Отлично, значит, вы уже понимаете, что рынок — это не кнопка "бабло", и у вас нет розовых очков. Скажите честно, когда в прошлый раз ушли в минус: вы работали с жёстким риск-менеджментом и стоп-лоссами под контролем специалиста, или решения принимались на эмоциях и без чёткого плана? [...] Вот именно отсутствие дисциплины и сжигает депозит. Задача нашего аналитика — в первую очередь резать убытки и не давать вам заходить в плохие сделки.»',
+            close: '«Чтобы не рисковать крупно после прошлого опыта, заходим на тестовый минимум 100–200 € — сравните системный подход на практике?»'
+          },
+          {
+            label: 'Платный опыт',
+            tactic: 'Раздели прошлую крупную потерю (или нечестную площадку) и нынешний безопасный тест с проверкой вывода.',
+            body: '«Понимаю, обжигаться неприятно, особенно если в прошлый раз вас раскрутили на приличную сумму. Именно поэтому я не тяну вас в крупный депозит. Предыдущий минус — это платный опыт, который научил вас не верить пустым обещаниям. Сейчас условия другие: тестовый вход всего 100–200 €, жёсткие лимиты по рискам и проверка вывода на первом же этапе.»',
+            close: '«Готовы дать рынку второй шанс с холодным расчётом и минималкой 100 €, или в прошлый раз проблема была именно с выводом у прошлой площадки?»'
+          }
+        ]
+      },
+      {
+        id: 'bank_tax',
+        chip: 'Банк / Налоги',
+        title: '«А что скажет банк / налоговая / Jobcenter (социал)?»',
+        badges: [{ text: 'Tier-1 Специфика', cls: 'amber' }],
+        variants: [
+          {
+            label: 'Банк / Finanzamt',
+            tactic: 'Сними страх перед налоговой: 100–200 € — это бытовая онлайн-оплата, налоги касаются только ощутимой прибыли.',
+            body: '«На тестовых 100–200 евро никакая налоговая вами не интересуется — для банка это обычная бытовая оплата картой, как покупка в интернете. Вопрос налогов возникает только тогда, когда вы уже стабильно выводите ощутимую прибыль, и решается стандартно через годовую декларацию. Сейчас задача проще — вообще проверить, подходит ли вам этот инструмент.»',
+            close: '«Вы обычно оплачиваете онлайн с основной карты вашего банка или через Revolut / Wise?»'
+          },
+          {
+            label: 'Jobcenter / Социал',
+            tactic: 'Если клиент на пособии и боится выписок — сразу проверяй наличие альтернативной карты (Revolut/Wise/крипта), чтобы не терять 20 минут.',
+            body: '«Правильный вопрос, в Европе с контролем счетов шутить нельзя. Именно поэтому мы не гоняем туда-сюда тысячи евро с первого дня. Тестовые 100–150 € проходят как обычная онлайн-транзакция, а если у вас строгий контроль по основному счёту от Jobcenter, многие клиенты в Европе просто используют отдельную мультивалютную карту или криптокошелёк, чтобы не смешивать потоки.»',
+            close: '«У вас сейчас есть Revolut, Wise или отдельная карта, кроме основной, чтобы спокойно провести минимальный старт?»'
+          }
+        ]
+      },
+      {
+        id: 'tomorrow',
+        chip: 'Завтра / Позже',
+        title: '«Давайте завтра / после зарплаты / на следующей неделе»',
+        badges: [{ text: 'Удержание', cls: 'green' }],
+        variants: [
+          {
+            label: 'Нет vs Страшно',
+            tactic: 'Короткий фильтр-вскрытие: вытащи истинную причину переноса, иначе завтра он просто не возьмёт трубку.',
+            body: '«Смотрите, я веду запуск клиента ровно до активации счёта, дальше с вами работает аналитик. Если мы отложим на завтра, вы к завтрашнему дню ничего нового о рынке не узнаете — просто остынете и закроете для себя эту возможность.»',
+            close: '«Скажите прямо: вопрос сейчас в том, что физически нет 100 евро на карте, или просто страшно сделать первый шаг?»'
+          },
+          {
+            label: 'Окно на завтра',
+            tactic: 'Отдели быструю активацию кабинета сегодня (5 минут) от самого общения с аналитиком завтра.',
+            body: '«Понимаю, дела есть дела. Просто на завтра у аналитиков сетка заполняется уже с утра, а я передаю в работу только активированные кабинеты. Если 100–150 евро на карте сейчас есть, весь запуск займёт ровно 5 минут — мы прямо сейчас активируем счёт, закрепим за вами специалиста, а созваниваться с ним вы начнёте уже завтра в удобное время.»',
+            close: '«Чтобы не терять место в графике на завтра, проводим старт сейчас с Visa или Mastercard?»'
+          }
+        ]
+      }
+    ];
+
+    const OPENERS_START = [
+      {
+        id: 'op_irony',
+        title: 'Самоирония + разрыв шаблона',
+        badges: [{ text: 'ТОП под «химию»', cls: 'green' }],
+        tactic: 'Сам вслух высмеиваешь заезженные скрипты колл-центров → мгновенно отделяешь себя от спамеров и забираешь руль вопросом без слива.',
+        body: '«[Имя], добрый день, это Алексей. Не буду задавать дежурные вопросы "удобно ли говорить" и "как настроение" — звоню строго по делу, по вашей заявке на финансовые рынки.»',
+        close: '«Подскажите сразу: вы раньше уже пробовали торговать сами или сейчас смотрите тему с нуля?»'
+      },
+      {
+        id: 'op_location',
+        title: 'Контекст локации (вместо «удобно ли говорить»)',
+        badges: [{ text: 'Деловой', cls: 'indigo' }],
+        tactic: 'Мозг не получает выбора «послать / послушать», а отвечает по факту. У компа → сразу к цифрам; на ходу → «тогда на словах за 2 минуты».',
+        body: '«[Имя], приветствую, Алексей, [Компания]. Звоню по вашему обращению насчёт биржевого сопровождения.»',
+        close: '«Чтобы я не грузил вас лишним — вы сейчас возле компьютера или на ходу с телефона?»'
+      },
+      {
+        id: 'op_auditor',
+        title: 'Позиция «Аудитора» (под ресайкл)',
+        badges: [{ text: 'Ресайкл', cls: 'amber' }],
+        tactic: 'Звучит не как продажа, а как звонок старшего специалиста, который наводит порядок в базе. Клиент сам выдаёт точку, где застрял прошлый менеджер.',
+        body: '«[Имя], добрый день, Алексей, [Компания]. Разбираю сейчас незакрытые анкеты с сайта, вижу ваш контакт по рынку.»',
+        close: '«Чтобы я не тратил ваше время на повторение одного и того же: прошлый менеджер успел разобрать с вами математику старта или вы до этого этапа даже не дошли?»'
+      },
+      {
+        id: 'op_changed',
+        title: 'Сменившиеся обстоятельства (старый ресайкл)',
+        badges: [{ text: 'Жирный пласт', cls: 'green' }],
+        tactic: 'Оживляет лидов, которым 1–2 месяца назад было интересно, но тогда не было денег или времени.',
+        body: '«[Имя], добрый день, это Алексей. Вижу по вашей заявке, что раньше уже общались по теме рынков, но тогда остановились — не сложилось по времени или по финансам.»',
+        close: '«Подскажите, сейчас ситуация уже выровнялась — удобнее вернуться к разбору минимального старта сегодня днём или ближе к вечеру?»'
+      }
+    ];
+
+    const OPENERS_RECYCLE = [
+      {
+        id: 'rec_called',
+        title: '«Мне уже звонили ваши коллеги / вы меня достали!»',
+        badges: [{ text: 'Без слива', cls: 'green' }],
+        variants: [
+          {
+            label: 'Обрыв диалога',
+            tactic: 'Не извиняйся заискивающе — дистанцируйся от прошлого звонаря. Обе ветки вопроса удерживают внутри воронки.',
+            body: '«Понимаю, сам не люблю лишние звонки. Вижу по карточке, что диалог с прошлым менеджером просто оборвался на полпути.»',
+            close: '«Подскажите, чтобы я не повторялся: вы тогда остановились на этапе условий старта или просто по времени не успели нормально разобрать саму механику работы?»'
+          },
+          {
+            label: 'Старший фильтр',
+            tactic: 'Позиция старшего специалиста, который быстро выясняет конкретный стоп-фактор.',
+            body: '«Слышу вас, именно поэтому звоню сам, чтобы закрыть вопрос раз и навсегда. По опыту: когда прошлый менеджер не довёл разговор до конца, обычно остаются два момента — либо непонятно, как устроено сопровождение, либо смущает сумма входа.»',
+            close: '«Что именно тогда затормозило — механика или порог старта?»'
+          }
+        ]
+      },
+      {
+        id: 'rec_forgot',
+        title: '«Я ничего не оставлял(а) / не помню никаких тестов!»',
+        badges: [{ text: 'Без слива', cls: 'green' }],
+        variants: [
+          {
+            label: 'Выбор формата',
+            tactic: 'Никогда не спорь с датами клика. Переключи мозг с «как отвязаться» на «какой вариант мне выгоднее».',
+            body: '«В соцсетях эти короткие тесты часто пролетают на автомате, ничего страшного. Раз тема дополнительного дохода всё-таки проскакивала, спрошу прямо:»',
+            close: '«Если рассматривать для себя финансовые рынки, вам вообще ближе более активный формат с быстрым результатом или спокойные сделки на дистанции?»'
+          },
+          {
+            label: 'Счёт vs Работа',
+            tactic: 'Мягкая квалификация через отношение к свободным деньгам (работают или лежат в банке).',
+            body: '«В ленте сейчас десятки коротких опросников по финансам, кликнуть на ходу и забыть — обычное дело. Но номер попал именно в раздел биржевого сопровождения.»',
+            close: '«Чтобы я понимал, с чего начать: вы вообще раньше пробовали заставлять свободные деньги работать или пока держите всё просто на обычном банковском счёте?»'
+          }
+        ]
+      },
+      {
+        id: 'rec_not_int',
+        title: '«Мне уже всё рассказали, не интересно»',
+        badges: [{ text: 'Отстройка', cls: 'indigo' }],
+        variants: [
+          {
+            label: 'Сам vs Сопров.',
+            tactic: 'Отдели продукт от кривой презентации прошлого менеджера — часто людей пугают сложной теорией.',
+            body: '«Услышал, время тянуть не буду. Просто часто вижу, что человеку наваливают кучу сложной теории, и он справедливо закрывается, хотя по факту искал простой и понятный инструмент.»',
+            close: '«Единственное, для понимания — в прошлый раз вам предлагали именно самостоятельную торговлю или формат полного сопровождения с готовыми расчётами?»'
+          },
+          {
+            label: 'Удар по чеку',
+            tactic: 'Если прошлый менеджер испугал крупной суммой — ударь минимальным порогом 100–200 €.',
+            body: '«Понял вас. Обычно так говорят, когда прошлый менеджер сразу пугал крупными суммами или предлагал самому сидеть у графиков. У нас запуск максимально простой — тестовый вход 100–200 евро и сразу подключение профильного аналитика.»',
+            close: '«Вам в прошлый раз именно такой минимальный старт озвучивали или называли совсем другие цифры?»'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // STATE MANAGEMENT (localStorage)
+    // =========================================================
+    const STORE_KEY = 'sales_desk_tier1_v2';
+    const defaultState = {
+      tab: 'objections',
+      objChip: 'all',
+      openerSub: 'start',
+      belfortSub: 'loop',
+      fontScaleIdx: 0, // 0 -> 1, 1 -> 1.12, 2 -> 1.24
+      activeVariants: {}, // { cardId: idx }
+      favorites: [],
+      ftdList: [], // [{ id, date, country, amount }]
+      notes: {
+        geoPayments: '',
+        colleagues: '',
+        myPitch: ''
+      },
+      customCards: [] // [{ id, title, body, close }]
+    };
+
+    let state = loadState();
+    let searchQuery = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(defaultState)),
+          ...parsed,
+          notes: { ...defaultState.notes, ...(parsed.notes || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    const fontScales = [1, 1.12, 1.24];
+    const fontLabels = ['A+', 'A++', 'A'];
+
+    function applyFontScale() {
+      const s = fontScales[state.fontScaleIdx % fontScales.length];
+      document.documentElement.style.setProperty('--font-scale', s);
+      document.getElementById('fontBtn').textContent = fontLabels[state.fontScaleIdx % fontLabels.length];
+    }
+
+    function updateGoalPill() {
+      const count = state.ftdList.length;
+      const pill = document.getElementById('goalPill');
+      document.getElementById('goalCountText').textContent = `${count} / 5`;
+      pill.classList.toggle('done', count >= 5);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        showToast('Реплика скопирована');
+        if (btn) {
+          btn.classList.add('copied');
+          const old = btn.innerHTML;
+          btn.innerHTML = '✓ Готово';
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = old;
+          }, 1200);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toggleFavorite(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx === -1) {
+        state.favorites.push(id);
+        showToast('Закреплено в избранном');
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast('Убрано из избранного');
+      }
+      saveState();
+      render();
+    }
+
+    // =========================================================
+    // RENDERERS
+    // =========================================================
+    function renderObjectionCard(item) {
+      const varIdx = Math.min(state.activeVariants[item.id] || 0, item.variants.length - 1);
+      const v = item.variants[varIdx];
+      const isFav = state.favorites.includes(item.id);
+      const fullCopy = `${v.body} ${v.close}`;
+
+      const badgesHtml = (item.badges || [])
+        .map(b => `<span class="badge ${b.cls}">${escHtml(b.text)}</span>`)
+        .join('');
+
+      const switcherHtml = item.variants.length > 1
+        ? `<div class="var-switcher">
+            ${item.variants.map((vr, i) => `
+              <button class="var-btn ${i === varIdx ? 'active' : ''}" data-card="${item.id}" data-var="${i}">
+                <span class="var-num">Вар. ${i + 1}</span>
+                ${escHtml(vr.label)}
+              </button>
+            `).join('')}
+          </div>`
+        : '';
+
+      return `
+        <article class="card ${isFav ? 'pinned' : ''}" data-id="${item.id}">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="card-badges">${badgesHtml}</div>
+              <h3 class="card-title">${escHtml(item.title)}</h3>
+            </div>
+            <button class="star-btn ${isFav ? 'active' : ''}" data-fav="${item.id}" title="В избранное">★</button>
+          </div>
+          ${switcherHtml}
+          ${v.tactic ? `<div class="tactic-box"><strong>Тактика:</strong> ${escHtml(v.tactic)}</div>` : ''}
+          <div class="script-box">
+            ${escHtml(v.body)}
+            ${v.close ? `<span class="hl-close"><span class="step-tag">Закрытие / Перехват:</span>${escHtml(v.close)}</span>` : ''}
+          </div>
+          <div class="card-footer">
+            <span class="hint-mini">Вариант ${varIdx + 1} из ${item.variants.length}</span>
+            <button class="copy-btn" data-copy="${escHtml(fullCopy)}">📋 Копировать</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSimpleOpenerCard(item) {
+      const isFav = state.favorites.includes(item.id);
+      const fullCopy = `${item.body} ${item.close}`;
+      const badgesHtml = (item.badges || [])
+        .map(b => `<span class="badge ${b.cls}">${escHtml(b.text)}</span>`)
+        .join('');
+
+      return `
+        <article class="card ${isFav ? 'pinned' : ''}">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="card-badges">${badgesHtml}</div>
+              <h3 class="card-title">${escHtml(item.title)}</h3>
+            </div>
+            <button class="star-btn ${isFav ? 'active' : ''}" data-fav="${item.id}" title="В избранное">★</button>
+          </div>
+          <div class="tactic-box"><strong>Почему работает:</strong> ${escHtml(item.tactic)}</div>
+          <div class="script-box">
+            ${escHtml(item.body)}
+            <span class="hl-close"><span class="step-tag">Вопрос без слива:</span>${escHtml(item.close)}</span>
+          </div>
+          <div class="card-footer">
+            <span class="hint-mini">Стартовый заход</span>
+            <button class="copy-btn" data-copy="${escHtml(fullCopy)}">📋 Копировать</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSearchResults(q) {
+      const ql = q.toLowerCase();
+      let html = `<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Поиск по всей базе: <strong style="color:var(--text)">${escHtml(q)}</strong></div>`;
+      let found = 0;
+
+      // Search objections
+      OBJECTIONS.forEach(item => {
+        const matchTitle = item.title.toLowerCase().includes(ql) || item.chip.toLowerCase().includes(ql);
+        const matchVarIdx = item.variants.findIndex(v =>
+          v.label.toLowerCase().includes(ql) ||
+          v.tactic.toLowerCase().includes(ql) ||
+          v.body.toLowerCase().includes(ql) ||
+          v.close.toLowerCase().includes(ql)
+        );
+        if (matchTitle || matchVarIdx !== -1) {
+          if (matchVarIdx !== -1) state.activeVariants[item.id] = matchVarIdx;
+          html += renderObjectionCard(item);
+          found++;
+        }
+      });
+
+      // Search recycle reactions
+      OPENERS_RECYCLE.forEach(item => {
+        const matchTitle = item.title.toLowerCase().includes(ql);
+        const matchVarIdx = item.variants.findIndex(v =>
+          v.label.toLowerCase().includes(ql) ||
+          v.tactic.toLowerCase().includes(ql) ||
+          v.body.toLowerCase().includes(ql) ||
+          v.close.toLowerCase().includes(ql)
+        );
+        if (matchTitle || matchVarIdx !== -1) {
+          if (matchVarIdx !== -1) state.activeVariants[item.id] = matchVarIdx;
+          html += renderObjectionCard(item);
+          found++;
+        }
+      });
+
+      // Search start openers
+      OPENERS_START.forEach(item => {
+        const txt = `${item.title} ${item.tactic} ${item.body} ${item.close}`.toLowerCase();
+        if (txt.includes(ql)) {
+          html += renderSimpleOpenerCard(item);
+          found++;
+        }
+      });
+
+      // Search custom cards
+      state.customCards.forEach(c => {
+        const txt = `${c.title} ${c.body} ${c.close}`.toLowerCase();
+        if (txt.includes(ql)) {
+          html += renderCustomCard(c);
+          found++;
+        }
+      });
+
+      if (!found) {
+        html += `<div class="empty-state">По запросу «${escHtml(q)}» ничего не найдено.<br>Попробуй: <b>100</b>, <b>налоги</b>, <b>подумать</b>, <b>лохотрон</b>, <b>завтра</b>.</div>`;
+      }
+      return html;
+    }
+
+    function renderCustomCard(c) {
+      const fullCopy = c.close ? `${c.body} ${c.close}` : c.body;
+      return `
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="card-badges"><span class="badge indigo">Мой скрипт</span></div>
+              <h3 class="card-title">${escHtml(c.title)}</h3>
+            </div>
+            <button class="del-mini" data-del-custom="${c.id}" title="Удалить">✕</button>
+          </div>
+          <div class="script-box">
+            ${escHtml(c.body)}
+            ${c.close ? `<span class="hl-close"><span class="step-tag">Закрытие:</span>${escHtml(c.close)}</span>` : ''}
+          </div>
+          <div class="card-footer">
+            <span class="hint-mini">Личная база</span>
+            <button class="copy-btn" data-copy="${escHtml(fullCopy)}">📋 Копировать</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderObjectionsTab() {
+      const favCount = OBJECTIONS.filter(o => state.favorites.includes(o.id)).length;
+      const chips = [
+        { id: 'all', label: `Все (${OBJECTIONS.length})` },
+        { id: 'fav', label: `★ Избранное (${favCount})`, isFav: true },
+        ...OBJECTIONS.map(o => ({ id: o.id, label: o.chip }))
+      ];
+
+      let list = OBJECTIONS.slice();
+      if (state.objChip === 'fav') {
+        list = list.filter(o => state.favorites.includes(o.id));
+      } else if (state.objChip !== 'all') {
+        list = list.filter(o => o.id === state.objChip);
+      } else {
+        // Pin favorites to top in "All"
+        list.sort((a, b) => (state.favorites.includes(b.id) ? 1 : 0) - (state.favorites.includes(a.id) ? 1 : 0));
+      }
+
+      const chipsHtml = `
+        <div class="chips-row">
+          ${chips.map(c => `
+            <button class="chip ${c.isFav ? 'fav-chip' : ''} ${state.objChip === c.id ? 'active' : ''}" data-chip="${c.id}">
+              ${escHtml(c.label)}
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      let cardsHtml = list.length
+        ? list.map(renderObjectionCard).join('')
+        : `<div class="empty-state">В избранном пока пусто. Нажми <b>★</b> на нужных карточках, чтобы закрепить их сверху.</div>`;
+
+      if (state.objChip === 'all' && state.customCards.length) {
+        cardsHtml += `<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin:14px 0 8px 2px;text-transform:uppercase;letter-spacing:0.04em;">Твои добавленные скрипты</div>`;
+        cardsHtml += state.customCards.map(renderCustomCard).join('');
+      }
+
+      return chipsHtml + cardsHtml;
+    }
+
+    function renderOpenersTab() {
+      const subHtml = `
+        <div class="subtabs">
+          <button class="subtab ${state.openerSub === 'start' ? 'active' : ''}" data-opsub="start">Старт звонка (4)</button>
+          <button class="subtab ${state.openerSub === 'recycle' ? 'active' : ''}" data-opsub="recycle">Ресайкл: 15 сек (3×2)</button>
+        </div>
+      `;
+
+      if (state.openerSub === 'start') {
+        const tip = `
+          <div class="tactic-box" style="margin-bottom:12px;">
+            <strong>Про «как дела / как настроение»:</strong> сегодня этот приём скопировали все колл-центры, и у Tier-1 базы он часто сразу включает триггер спама. Лучше заходить спокойно и по делу — без «удобно ли говорить?» и без дверей на слив.
+          </div>
+        `;
+        return subHtml + tip + OPENERS_START.map(renderSimpleOpenerCard).join('');
+      } else {
+        const tip = `
+          <div class="tactic-box" style="margin-bottom:12px;">
+            <strong>Запрет «кнопки слива»:</strong> из-за эффекта последней фразы клиент на защите всегда хватает выход, если ты его озвучил («актуально или не до этого?»). Обе ветки вопроса обязаны оставлять его внутри разговора.
+          </div>
+        `;
+        return subHtml + tip + OPENERS_RECYCLE.map(renderObjectionCard).join('');
+      }
+    }
+
+    function renderBelfortTab() {
+      const subHtml = `
+        <div class="subtabs">
+          <button class="subtab ${state.belfortSub === 'loop' ? 'active' : ''}" data-bsub="loop">Белфорт и Петля</button>
+          <button class="subtab ${state.belfortSub === 'frame' ? 'active' : ''}" data-bsub="frame">Каркас (4 шага)</button>
+          <button class="subtab ${state.belfortSub === 'tier1' ? 'active' : ''}" data-bsub="tier1">Tier-1 и Якоря</button>
+        </div>
+      `;
+
+      if (state.belfortSub === 'loop') {
+        return subHtml + `
+          <article class="card">
+            <div class="card-badges"><span class="badge indigo">Straight Line System</span><span class="badge green">Химия + Техника</span></div>
+            <h3 class="card-title" style="margin-bottom:8px;">Три десятки (10 / 10)</h3>
+            <div style="font-size:13px;color:var(--text-muted);line-height:1.45;margin-bottom:8px;">
+              Любое «я подумаю» или «нет» означает, что клиент не дотянут до 10 из 10 по одному из трёх параметров:
+            </div>
+            <div class="tens-grid">
+              <div class="ten-card">
+                <div class="ten-score">10/10</div>
+                <div class="ten-label">Продукт</div>
+                <div class="ten-desc">Логика идеи и выгода сопровождения</div>
+              </div>
+              <div class="ten-card">
+                <div class="ten-score">10/10</div>
+                <div class="ten-label">Лично ты</div>
+                <div class="ten-desc">«Химия», голос, экспертность</div>
+              </div>
+              <div class="ten-card">
+                <div class="ten-score">10/10</div>
+                <div class="ten-label">Компания</div>
+                <div class="ten-desc">Доверие к площадке и выводу</div>
+              </div>
+            </div>
+            <div class="tactic-box" style="margin-bottom:0;">
+              <strong>Золотое правило на ресайкле:</strong> если просела 3-я десятка («не верю компании»), бесполезно сыпать лицензиями. Сначала подтяни 2-ю десятку — <strong>продай лично себя</strong>, и через себя заводи на тестовые 100–200 €.
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-badges"><span class="badge indigo">Спираль / Looping</span></div>
+            <h3 class="card-title" style="margin-bottom:6px;">Механика «Петли» на ДЕП</h3>
+            <div class="flow-step">
+              <div class="step-num">1</div>
+              <div class="step-body"><strong>Отвод (снимаешь напряжение)</strong>Не споришь с возражением: <em>«Логично, с деньгами никто сгоряча не решает»</em>.</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">2</div>
+              <div class="step-body"><strong>Откат назад (получи «Да» по идее)</strong>Проверяешь 1-ю десятку: <em>«Но сама идея — работать с аналитиком, а не наугад — вам понятна, верно?»</em>.</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">3</div>
+              <div class="step-body"><strong>Докрутка просевшей десятки</strong>Снимаешь страх минимальным чеком 100–200 €, личной ответственностью и тем, что демо-фантиков нет — тест только на активном счёте.</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">4</div>
+              <div class="step-body"><strong>Повторный заход на закрытие</strong>Жёсткий выбор без выбора: <em>«Стартуем со 100 или с 200 €? Visa или Mastercard?»</em></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-badges"><span class="badge amber">Первые 4 секунды</span></div>
+            <h3 class="card-title" style="margin-bottom:6px;">Маркеры «Химии» и кейс с ручкой</h3>
+            <div class="flow-step">
+              <div class="step-num">4с</div>
+              <div class="step-body"><strong>Что клиент считывает за 4 секунды</strong>1) Быстро соображаешь («острый как бритва»). 2) Контролируемый энтузиазм (не орёшь). 3) Эксперт. Главный инструмент — интонация «разумного человека» и лёгкий дефицит.</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">✒</div>
+              <div class="step-body"><strong>Смысл кейса «продай мне эту ручку»</strong>Не расхваливать характеристики, а вопросами вскрыть потребность (квалификация) и строго по прямой вести к закрытию, мягко пресекая постороннюю болтовню.</div>
+            </div>
+          </article>
+        `;
+      }
+
+      if (state.belfortSub === 'frame') {
+        return subHtml + `
+          <article class="card">
+            <div class="card-badges"><span class="badge green">Базовый каркас</span></div>
+            <h3 class="card-title" style="margin-bottom:6px;">4 шага отработки любого возражения</h3>
+            <div class="flow-step">
+              <div class="step-num">1</div>
+              <div class="step-body"><strong>Присоединение (снять защиту)</strong>Никогда не говори «нет» или «вы не правы». Рабочие связки: <em>«Абсолютно логичный вопрос»</em>, <em>«Правильно, что относитесь скептически»</em>, <em>«Именно поэтому я вам и звоню»</em>.</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">2</div>
+              <div class="step-body"><strong>Вскрытие (отделить отмазку от сути)</strong>Первое возражение почти всегда дежурное. Проверяй его: <em>«Смущает именно сумма в 100–200 € или пока нет понимания механики вывода?»</em></div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">3</div>
+              <div class="step-body"><strong>Аргумент (логика и конкретика)</strong>Бей не общими фразами про «надёжную компанию», а математикой: чек = один поход в магазин, аналитик экономит время и режет убытки, контроль счёта на стороне клиента.</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">4</div>
+              <div class="step-body"><strong>Перехват инициативы (вопрос)</strong>Твоя реплика всегда заканчивается вопросом без кнопки слива. Поставил точку — отдал руль клиенту.</div>
+            </div>
+          </article>
+        `;
+      }
+
+      return subHtml + `
+        <article class="card">
+          <div class="card-badges"><span class="badge amber">Tier-1 Europe</span><span class="badge green">100–200 €</span></div>
+          <h3 class="card-title" style="margin-bottom:6px;">Специфика русскоязычной Европы</h3>
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <div class="step-body"><strong>Жёсткая усталость от обзвона</strong>На нарочито бодрый тон «продавана» или фамильярность — мгновенный сброс. Пробивает ровный, спокойный, чуть сухой деловой тон без нажима.</div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <div class="step-body"><strong>Страх банков и налоговой (Finanzamt и др.)</strong>Часто боятся блокировки счёта сильнее, чем потери 100 €. Сразу гаси аргументом: это бытовая оплата картой, декларация касается только стабильной прибыли.</div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <div class="step-body"><strong>Фактор пособий (Jobcenter / социал)</strong>Если контролируют банковские выписки, человек упирается из страха потерять выплаты. Уточняй в квалификации (есть ли Revolut / Wise / отдельная карта), чтобы не сжечь 20 минут впустую.</div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">4</div>
+            <div class="step-body"><strong>Затык на этапе оплаты (3D-Secure)</strong>Европейские банки почти всегда требуют подтверждение в мобильном приложении. Держи клиента на линии спокойно, пока транзакция реально не пройдёт.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-badges"><span class="badge indigo">Боевые якоря</span></div>
+          <h3 class="card-title" style="margin-bottom:6px;">Как не выгореть и держать темп</h3>
+          <div class="flow-step">
+            <div class="step-num">⚡</div>
+            <div class="step-body"><strong>Следи за темпом речи</strong>На адреналине мозг ускоряет речь — клиент слышит суету и неуверенность. Принудительно замедляйся, снижай тон на полтона, держи паузы 2–3 секунды после сильного вопроса.</div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">⚖</div>
+            <div class="step-body"><strong>Позиция равного эксперта</strong>Ты не умоляешь купить — ты фильтруешь базу и смотришь, адекватный ли человек. Как только клиент чувствует, что ты не вцепился в него, сопротивление падает вдвое.</div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">✂</div>
+            <div class="step-body"><strong>Сбрасывай балласт за 30 секунд</strong>Твой план: 5 клиентов в месяц (~1 в неделю). На ресайкле не трать 20 минут на споры с глухим негативом — экономь батарейку на нормальных лидов.</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderNotesTab() {
+      const count = state.ftdList.length;
+      const pct = Math.min(100, Math.round((count / 5) * 100));
+      const totalEur = state.ftdList.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+
+      const ftdHtml = state.ftdList.length
+        ? state.ftdList.map(item => `
+            <div class="ftd-item">
+              <div>
+                <strong>${escHtml(item.country || 'Tier-1')}</strong> • <span style="color:#6ee7b7;font-weight:700;">${escHtml(item.amount)} €</span>
+                <span style="color:var(--text-dim);font-size:11.5px;margin-left:6px;">${escHtml(item.date)}</span>
+              </div>
+              <button class="del-mini" data-del-ftd="${item.id}" title="Удалить">✕</button>
+            </div>
+          `).join('')
+        : `<div style="font-size:12.5px;color:var(--text-dim);margin-top:4px;">Пока нет закрытых депов в этом месяце. Цель: 5 шт → +1000 $.</div>`;
+
+      return `
+        <article class="card">
+          <div class="card-badges"><span class="badge green">План месяца</span><span class="badge indigo">Ставка 1000 $ + Бонус 1000 $</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+            <h3 class="card-title">Трекер ДЕПов: ${count} / 5</h3>
+            <span style="font-size:13px;color:#6ee7b7;font-weight:700;">Сумма: ${totalEur} €</span>
+          </div>
+          <div class="tracker-box">
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div style="display:grid;grid-template-columns:1fr 100px;gap:8px;">
+              <input class="input" id="ftdCountry" placeholder="Страна / коммент (напр. DE)" />
+              <input class="input" id="ftdAmount" type="number" placeholder="€" value="150" />
+            </div>
+            <div class="tracker-controls">
+              <button class="btn primary" id="addFtdBtn">+ Записать ДЕП</button>
+              <button class="btn danger" id="resetFtdBtn" style="flex:0 0 auto;">Сброс</button>
+            </div>
+          </div>
+          <div style="margin-top:8px;">${ftdHtml}</div>
+        </article>
+
+        <article class="card">
+          <div class="card-badges"><span class="badge amber">Рабочий блокнот</span></div>
+          <h3 class="card-title" style="margin-bottom:4px;">Заметки с прослушки коллег</h3>
+          <div style="font-size:12px;color:var(--text-dim);margin-bottom:6px;">Всё сохраняется локально в памяти устройства автоматически.</div>
+
+          <label class="field-label" for="noteGeo">Топ-страны, платёжки и прохождение 3D-Secure</label>
+          <textarea class="textarea" id="noteGeo" placeholder="Какие страны лучше конвертятся, через какие карты/платёжки чаще проходит деп...">${escHtml(state.notes.geoPayments)}</textarea>
+
+          <label class="field-label" for="noteColleagues">Рабочие связки и фишки топов офиса</label>
+          <textarea class="textarea" id="noteColleagues" placeholder="Удачные фразы, как закрывают доверие к компании, локальные скрипты...">${escHtml(state.notes.colleagues)}</textarea>
+
+          <label class="field-label" for="notePitch">Мой быстрый спитч / черновик</label>
+          <textarea class="textarea" id="notePitch" placeholder="Личные формулировки под твою «химию»...">${escHtml(state.notes.myPitch)}</textarea>
+        </article>
+
+        <article class="card">
+          <div class="card-badges"><span class="badge indigo">Конструктор</span></div>
+          <h3 class="card-title" style="margin-bottom:6px;">Добавить своё возражение / фразу</h3>
+          <label class="field-label" for="customTitle">Возражение клиента</label>
+          <input class="input" id="customTitle" placeholder="Напр.: «У меня карта не проходит онлайн»" />
+          <label class="field-label" for="customBody">Твоя отработка</label>
+          <textarea class="textarea" id="customBody" placeholder="Текст ответа..."></textarea>
+          <label class="field-label" for="customClose">Закрывающий вопрос (необязательно)</label>
+          <input class="input" id="customClose" placeholder="Выбор без выбора..." />
+          <button class="btn indigo" id="addCustomBtn" style="width:100%;margin-top:10px;">Сохранить в базу возражений</button>
+        </article>
+
+        <article class="card">
+          <div class="card-badges"><span class="badge green">Смартфон</span></div>
+          <h3 class="card-title" style="margin-bottom:8px;">Как открывать на телефоне как приложение</h3>
+          <ol class="pwa-box" style="padding-left:18px;margin:0;">
+            <li><strong>Локально 100% офлайн (без интернета):</strong> сохрани этот файл <code>.html</code> в память телефона → открой через «Мои файлы» (в Samsung Internet можно скрыть адресную строку при прокрутке). Чтобы запускать в 1 тап с рабочего стола, зажми файл в «Моих файлах» → «Ещё» → «Добавить на главный экран» (или через Shortcut Maker).</li>
+            <li><strong>Полноэкранный режим без браузерных панелей:</strong> залей этот один файл как <code>index.html</code> на свой GitHub Pages (или перетащи в Netlify Drop), один раз открой ссылку на телефоне и нажми <strong>«Добавить на главный экран»</strong> — запустится с иконкой во весь экран как нативное приложение.</li>
+          </ol>
+        </article>
+      `;
+    }
+
+    function render() {
+      const main = document.getElementById('mainScroll');
+      if (searchQuery.trim()) {
+        main.innerHTML = renderSearchResults(searchQuery.trim());
+      } else if (state.tab === 'objections') {
+        main.innerHTML = renderObjectionsTab();
+      } else if (state.tab === 'openers') {
+        main.innerHTML = renderOpenersTab();
+      } else if (state.tab === 'belfort') {
+        main.innerHTML = renderBelfortTab();
+      } else if (state.tab === 'notes') {
+        main.innerHTML = renderNotesTab();
+      }
+
+      // Sync bottom nav active state
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', !searchQuery.trim() && btn.dataset.tab === state.tab);
+      });
+
+      bindDynamicEvents();
+      updateGoalPill();
+    }
+
+    function bindDynamicEvents() {
+      // Variant switchers
+      document.querySelectorAll('.var-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.card;
+          const idx = Number(btn.dataset.var);
+          state.activeVariants[cid] = idx;
+          saveState();
+          render();
+        });
+      });
+
+      // Favorite stars
+      document.querySelectorAll('.star-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleFavorite(btn.dataset.fav));
+      });
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
+      });
+
+      // Chips
+      document.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.objChip = btn.dataset.chip;
+          saveState();
+          render();
+          document.getElementById('mainScroll').scrollTop = 0;
+        });
+      });
+
+      // Subtabs openers
+      document.querySelectorAll('[data-opsub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.openerSub = btn.dataset.opsub;
+          saveState();
+          render();
+        });
+      });
+
+      // Subtabs belfort
+      document.querySelectorAll('[data-bsub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.belfortSub = btn.dataset.bsub;
+          saveState();
+          render();
+        });
+      });
+
+      // Delete custom card
+      document.querySelectorAll('[data-del-custom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delCustom;
+          state.customCards = state.customCards.filter(c => c.id !== id);
+          saveState();
+          showToast('Скрипт удалён');
+          render();
+        });
+      });
+
+      // Notes tab controls
+      const addFtdBtn = document.getElementById('addFtdBtn');
+      if (addFtdBtn) {
+        addFtdBtn.addEventListener('click', () => {
+          const country = document.getElementById('ftdCountry').value.trim() || 'Tier-1';
+          const amount = Number(document.getElementById('ftdAmount').value) || 150;
+          const now = new Date();
+          const date = now.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' });
+          state.ftdList.unshift({ id: String(Date.now()), date, country, amount });
+          saveState();
+          showToast(state.ftdList.length === 5 ? '🔥 План 5/5 выполнен!' : 'ДЕП записан!');
+          render();
+        });
+      }
+
+      const resetFtdBtn = document.getElementById('resetFtdBtn');
+      if (resetFtdBtn) {
+        resetFtdBtn.addEventListener('click', () => {
+          if (!state.ftdList.length) return;
+          if (confirm('Обнулить счётчик ДЕПов за месяц?')) {
+            state.ftdList = [];
+            saveState();
+            showToast('Счётчик обнулён');
+            render();
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-del-ftd]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ftdList = state.ftdList.filter(x => x.id !== btn.dataset.delFtd);
+          saveState();
+          render();
+        });
+      });
+
+      // Auto-save textareas
+      const mapNotes = [
+        ['noteGeo', 'geoPayments'],
+        ['noteColleagues', 'colleagues'],
+        ['notePitch', 'myPitch']
+      ];
+      mapNotes.forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (el) {
+          el.addEventListener('input', () => {
+            state.notes[key] = el.value;
+            saveState();
+          });
+        }
+      });
+
+      const addCustomBtn = document.getElementById('addCustomBtn');
+      if (addCustomBtn) {
+        addCustomBtn.addEventListener('click', () => {
+          const title = document.getElementById('customTitle').value.trim();
+          const body = document.getElementById('customBody').value.trim();
+          const close = document.getElementById('customClose').value.trim();
+          if (!title || !body) {
+            showToast('Заполни возражение и ответ');
+            return;
+          }
+          state.customCards.unshift({ id: 'c_' + Date.now(), title, body, close });
+          saveState();
+          showToast('Добавлено в «Возражения»');
+          render();
+        });
+      }
+    }
+
+    // =========================================================
+    // GLOBAL CONTROLS
+    // =========================================================
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchClear').classList.remove('show');
+        document.getElementById('searchWrap').classList.remove('open');
+        document.getElementById('searchToggleBtn').classList.remove('active');
+        state.tab = btn.dataset.tab;
+        saveState();
+        render();
+        document.getElementById('mainScroll').scrollTop = 0;
+      });
+    });
+
+    document.getElementById('goalPill').addEventListener('click', () => {
+      searchQuery = '';
+      document.getElementById('searchWrap').classList.remove('open');
+      document.getElementById('searchToggleBtn').classList.remove('active');
+      state.tab = 'notes';
+      saveState();
+      render();
+      document.getElementById('mainScroll').scrollTop = 0;
+    });
+
+    document.getElementById('fontBtn').addEventListener('click', () => {
+      state.fontScaleIdx = (state.fontScaleIdx + 1) % fontScales.length;
+      saveState();
+      applyFontScale();
+      showToast('Размер шрифта обновлён');
+    });
+
+    const searchToggleBtn = document.getElementById('searchToggleBtn');
+    const searchWrap = document.getElementById('searchWrap');
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+
+    function openSearch() {
+      searchWrap.classList.add('open');
+      searchToggleBtn.classList.add('active');
+      setTimeout(() => searchInput.focus(), 50);
+    }
+
+    searchToggleBtn.addEventListener('click', () => {
+      const isOpen = searchWrap.classList.toggle('open');
+      searchToggleBtn.classList.toggle('active', isOpen);
+      if (isOpen) {
+        setTimeout(() => searchInput.focus(), 50);
+      } else {
+        searchQuery = '';
+        searchInput.value = '';
+        searchClear.classList.remove('show');
+        render();
+      }
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      searchClear.classList.toggle('show', searchQuery.length > 0);
+      render();
+      document.getElementById('mainScroll').scrollTop = 0;
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      searchClear.classList.remove('show');
+      searchInput.focus();
+      render();
+    });
+
+    // Desktop shortcut '/' for instant search, 'Escape' to close
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        e.preventDefault();
+        openSearch();
+      } else if (e.key === 'Escape' && searchWrap.classList.contains('open')) {
+        searchQuery = '';
+        searchInput.value = '';
+        searchClear.classList.remove('show');
+        searchWrap.classList.remove('open');
+        searchToggleBtn.classList.remove('active');
+        render();
+      }
+    });
+
+    // Init
+    applyFontScale();
+    render();
+  </script>
+</body>
+  </html>
